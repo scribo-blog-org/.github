@@ -1,39 +1,42 @@
-# Scribo
+<h1 align="center">Scribo</h1>
  
-Scribo is a blogging platform. You can write posts, comment on them, follow other people and message them directly or in groups.
+<p align="center">
+  A place to write posts, follow people and talk to them.<br>
+  <a href="https://scribo.pp.ua"><b>scribo.pp.ua</b></a>
+</p>
  
-**[Open Scribo](https://scribo.pp.ua)** · [API docs](https://scribo.pp.ua/api-docs) · [Service status](https://scribo.pp.ua/status)
+<br>
  
-[![Scribo](https://raw.githubusercontent.com/scribo-blog-org/frontend/master/public/og.png)](https://scribo.pp.ua)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/scribo-blog-org/frontend"><b>frontend</b></a><br><br>
+      The website: feed, post editor, profiles, messages and admin panel.<br><br>
+      <sub>Next.js, React, TypeScript</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/scribo-blog-org/backend"><b>backend</b></a><br><br>
+      Accounts, posts, search and everything that gets stored. See the <a href="https://scribo.pp.ua/api-docs">API docs</a>.<br><br>
+      <sub>NestJS, MongoDB, Redis</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/scribo-blog-org/socket"><b>socket</b></a><br><br>
+      Delivers new messages, typing and online status to open chats.<br><br>
+      <sub>Node.js, WebSocket, Redis</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/scribo-blog-org/infra"><b>infra</b></a><br><br>
+      The server Scribo runs on and how it gets deployed. See the <a href="https://scribo.pp.ua/status">status page</a>.<br><br>
+      <sub>Docker Compose, nginx</sub>
+    </td>
+  </tr>
+</table>
  
-## Repositories
+<br>
  
-| Repository | What's inside | Built with |
-| --- | --- | --- |
-| [frontend](https://github.com/scribo-blog-org/frontend) | The website, including the editor, messages and admin panel | Next.js, React, SCSS |
-| [backend](https://github.com/scribo-blog-org/backend) | The HTTP API and all stored data | NestJS, MongoDB, Redis |
-| [socket](https://github.com/scribo-blog-org/socket) | Live chat updates, typing and online status | Node.js, ws, Redis |
-| [infra](https://github.com/scribo-blog-org/infra) | Server setup and deployment | Docker Compose, nginx |
- 
-## How it fits together
- 
-```mermaid
-flowchart LR
-    browser[Browser] --> nginx
-    nginx --> frontend
-    nginx -->|/api| backend
-    nginx -->|/ws| socket
-    backend --> mongo[(MongoDB)]
-    backend --> redis[(Redis)]
-    redis --> socket
-    socket --> mongo
-```
- 
-Messages are sent through the API and saved in MongoDB. The backend then tells the socket service about them through Redis, and the socket service updates everyone in the chat.
- 
-## Contact
- 
-Found a bug? [Open an issue](https://github.com/scribo-blog-org/frontend/issues). For anything else, write to [scribo.blog.dev@gmail.com](mailto:scribo.blog.dev@gmail.com).
- 
-Built by [@MaksimKosyanchuk](https://github.com/MaksimKosyanchuk).
+<p align="center">
+  <sub>Made by <a href="https://github.com/MaksimKosyanchuk">Maksim Kosyanchuk</a></sub>
+</p>
  
